@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -858,193 +857,220 @@
     </table>
 
 
+    <!-- PARTIE BASSE -->
+
     <div class="print-bottom">
 
-    <!-- PARTIE GAUCHE -->
-    <div class="print-left-bottom">
 
-        <h3 data-i18n="thank_you">
-            Merci pour votre confiance
-        </h3>
+        <!-- GAUCHE -->
 
-        <h4 data-i18n="conditions">
-            Conditions
-        </h4>
+        <div class="print-left-bottom">
 
-        <p data-i18n="invoice_condition">
-            Cette facture est établie selon les informations
-            communiquées par le client.
-        </p>
+            <h3 data-i18n="print.thanks">
+                Merci pour votre confiance
+            </h3>
 
 
-        <div class="print-bank">
-
-    <h4 data-i18n="bank_information">
-        INFORMATIONS BANCAIRES
-    </h4>
-
-    <p>
-        <strong data-i18n="bank_name">
-            Banque
-        </strong>
-        :
-        {{ invoice.bank_name or "-" }}
-    </p>
-
-    <p>
-        <strong data-i18n="account_holder">
-            Titulaire du compte
-        </strong>
-        :
-        {{ invoice.account_holder or "-" }}
-    </p>
-
-    <p>
-        <strong data-i18n="account_number">
-            Numéro de compte
-        </strong>
-        :
-        {{ invoice.account_number or "-" }}
-    </p>
-
-    <p>
-        <strong>
-            IBAN
-        </strong>
-        :
-        {{ invoice.iban or "-" }}
-    </p>
-
-    <p>
-        <strong data-i18n="swift">
-            SWIFT / BIC
-        </strong>
-        :
-        {{ invoice.swift or "-" }}
-    </p>
-
-</div>
+            <h4 data-i18n="print.conditions">
+                Conditions
+            </h4>
 
 
-    <!-- PARTIE DROITE : TOTAUX -->
-    <div class="print-totals">
-
-        <div class="print-total-line">
-
-            <span data-i18n="subtotal">
-                Sous-total
-            </span>
-
-            <strong>
-                {{ invoice.subtotal }} FCFA
-            </strong>
-
-        </div>
+            <p data-i18n="print.conditionsText">
+                Cette facture est établie selon les informations
+                communiquées par le client.
+            </p>
 
 
-        <div class="print-total-line">
+            <!-- ==============================
+                 INFORMATIONS BANCAIRES
+            =============================== -->
 
-            <span data-i18n="discount">
-                Remise
-            </span>
+            <div class="print-bank">
 
-            <strong>
-                {{ invoice.discount }} FCFA
-            </strong>
-
-        </div>
+                <h4 data-i18n="invoice.bank">
+                    Informations bancaires
+                </h4>
 
 
-        <div class="print-total-line">
+                {% if invoice.banque %}
 
-            <span data-i18n="tax">
-                TVA
-            </span>
+                <p>
+                    <strong data-i18n="invoice.bankName">
+                        Banque
+                    </strong>
+                    :
+                    {{ invoice.banque }}
+                </p>
 
-            <strong>
-                {{ invoice.tax }} FCFA
-            </strong>
-
-        </div>
+                {% endif %}
 
 
-        <!-- TOTAL -->
-        <div class="print-grand-total">
+                {% if invoice.titulaire_compte %}
 
-            <span data-i18n="total">
-                TOTAL
-            </span>
+                <p>
+                    <strong data-i18n="invoice.accountHolder">
+                        Titulaire du compte
+                    </strong>
+                    :
+                    {{ invoice.titulaire_compte }}
+                </p>
 
-            <strong>
-                {{ invoice.total }} FCFA
-            </strong>
+                {% endif %}
+
+
+                {% if invoice.numero_compte %}
+
+                <p>
+                    <strong data-i18n="invoice.accountNumber">
+                        Numéro de compte
+                    </strong>
+                    :
+                    {{ invoice.numero_compte }}
+                </p>
+
+                {% endif %}
+
+
+                {% if invoice.iban %}
+
+                <p>
+
+                    <strong data-i18n="invoice.iban">
+                        IBAN
+                    </strong>
+
+                    :
+                    {{ invoice.iban }}
+
+                </p>
+
+                {% endif %}
+
+
+                {% if invoice.swift_bic %}
+
+                <p>
+
+                    <strong data-i18n="invoice.swift">
+                        SWIFT / BIC
+                    </strong>
+
+                    :
+                    {{ invoice.swift_bic }}
+
+                </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <h4 data-i18n="print.paymentInfo">
+                Informations de paiement
+            </h4>
+
+
+            <p data-i18n="print.paymentText">
+                Merci d'indiquer le numéro de facture lors du paiement.
+            </p>
 
         </div>
 
 
-        <div class="print-total-line">
+        <!-- DROITE : TOTAUX -->
 
-            <span data-i18n="total_paid">
-                Déjà encaissé
-            </span>
+        <div class="print-totals">
 
-            <strong>
-                {{ total_paid }} FCFA
-            </strong>
+            <div>
 
-        </div>
+                <span data-i18n="view.subtotal">
+                    Sous-total
+                </span>
+
+                <strong>
+                    {{ invoice.subtotal }} FCFA
+                </strong>
+
+            </div>
 
 
-        <div class="print-total-line">
+            <div>
 
-            <span data-i18n="remaining">
-                Reste à payer
-            </span>
+             <span data-i18n="view.tax">
+                    TVA
+                </span>
 
-            <strong>
-                {{ remaining }} FCFA
-            </strong>
+                <strong>
+                    {{ invoice.tax }} FCFA
+                </strong>
+
+            </div>
+
+
+            <div class="print-grand-total">
+
+                <span data-i18n="view.total">
+                    TOTAL
+                </span>
+
+                <strong>
+                    {{ invoice.total }} FCFA
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span data-i18n="print.alreadyPaid">
+                    Déjà encaissé
+                </span>
+
+                <strong>
+                    {{ total_paid }} FCFA
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span data-i18n="print.remaining">
+                    Reste à payer
+                </span>
+
+                <strong>
+                    {{ remaining }} FCFA
+                </strong>
+
+            </div>
 
         </div>
 
     </div>
 
-</div>
 
+    <!-- PIED DE FACTURE -->
 
-<!-- LIGNE JAUNE -->
-<div class="print-yellow-line"></div>
+    <div class="print-footer">
 
-
-<!-- PIED DE FACTURE -->
-<div class="print-footer">
-
-    <div class="print-footer-left">
-
-        <strong>
+        <span>
             InvoiceMe
-        </strong>
+        </span>
 
-        <span data-i18n="invoice_generator">
+        <span data-i18n="print.generator">
             Générateur de factures
+        </span>
+
+        <span data-i18n="print.signature">
+            Signature autorisée
         </span>
 
     </div>
 
-
-    <div class="print-signature">
-
-        <strong>
-            Signature autorisée
-        </strong>
-
-        <div class="signature-line"></div>
-
-    </div>
-
 </div>
-</div>
-</div>
+
 
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 
