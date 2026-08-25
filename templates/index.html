@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InvoiceMe - Gestion de factures</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Invoice<span>Me</span>
+    </div>
+
+    <nav>
+        <a href="#accueil" data-i18n="nav_home">Accueil</a>
+        <a href="#fonctionnalites" data-i18n="nav_features">Fonctionnalités</a>
+        <a href="#apropos" data-i18n="nav_about">À propos</a>
+    </nav>
+
+    <div class="nav-buttons">
+
+        <!-- LANGUE -->
+        <select id="languageSelector" class="language-selector">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+        </select>
+
+        <!-- THÈME -->
+        <button
+            type="button"
+            id="themeButton"
+            class="theme-button"
+            onclick="toggleTheme()">
+            🌙
+        </button>
+
+        <a href="{{ url_for('login') }}"
+           class="btn-login"
+           data-i18n="login">
+            Se connecter
+        </a>
+
+        <a href="{{ url_for('register') }}"
+           class="btn-register"
+           data-i18n="register">
+            Créer un compte
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<section class="hero" id="accueil">
+
+    <div class="hero-text">
+
+        <div class="badge"
+             data-i18n="hero_badge">
+            ✦ Gestion simple et professionnelle
+        </div>
+
+        <h1>
+            <span data-i18n="hero_title">
+                Créez vos factures
+            </span>
+            <span data-i18n="hero_title_blue">
+                simplement.
+            </span>
+        </h1>
+
+        <p data-i18n="hero_description">
+            InvoiceMe vous aide à créer des factures professionnelles,
+            suivre vos paiements et garder le contrôle de votre activité.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('new_invoice') }}"
+               class="btn-primary"
+               data-i18n="create_first_invoice">
+                Créer ma première facture →
+            </a>
+
+            <a href="#fonctionnalites"
+               class="btn-secondary"
+               data-i18n="discover_invoice">
+                Découvrir InvoiceMe
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="invoice-preview">
+
+        <div class="invoice-header">
+
+            <div>
+                <h3 data-i18n="invoice">FACTURE</h3>
+                <p>#INV-2026-0001</p>
+            </div>
+
+            <div class="invoice-logo">
+                IM
+            </div>
+
+        </div>
+
+        <div class="invoice-info">
+
+            <div>
+                <small data-i18n="client">CLIENT</small>
+                <strong>Entreprise Exemple</strong>
+            </div>
+
+            <div>
+                <small data-i18n="date">DATE</small>
+                <strong>17 Août 2026</strong>
+            </div>
+
+        </div>
+
+        <div class="invoice-line"></div>
+
+        <div class="invoice-item">
+            <span data-i18n="development_service">
+                Service de développement
+            </span>
+
+            <strong>150 000 FCFA</strong>
+        </div>
+
+        <div class="invoice-line"></div>
+
+        <div class="invoice-total">
+
+            <span data-i18n="total">
+                Total
+            </span>
+
+            <strong>150 000 FCFA</strong>
+
+        </div>
+
+        <div class="invoice-status"
+             data-i18n="paid">
+            ✓ Payée
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features" id="fonctionnalites">
+
+    <div class="section-title">
+
+        <p data-i18n="why_invoice">
+            POURQUOI INVOICEME ?
+        </p>
+
+        <h2 data-i18n="features_title">
+            Tout ce qu'il faut pour gérer vos factures.
+        </h2>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🧾</div>
+
+            <h3 data-i18n="create_invoices">
+                Créer des factures
+            </h3>
+
+            <p data-i18n="create_invoices_desc">
+                Créez rapidement des factures professionnelles
+                adaptées à votre activité.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">💰</div>
+
+            <h3 data-i18n="track_payments">
+                Suivre les paiements
+            </h3>
+
+            <p data-i18n="track_payments_desc">
+                Suivez les factures payées, impayées et
+                les montants restant à recevoir.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🔔</div>
+
+            <h3 data-i18n="manage_reminders">
+                Gérer les rappels
+            </h3>
+
+            <p data-i18n="manage_reminders_desc">
+                Identifiez facilement les factures arrivées
+                à échéance ou en retard.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📄</div>
+
+            <h3 data-i18n="generate_receipts">
+                Générer des reçus
+            </h3>
+
+            <p data-i18n="generate_receipts_desc">
+                Générez un reçu après l'enregistrement
+                d'un paiement.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="about" id="apropos">
+
+    <div>
+
+        <p class="about-label"
+           data-i18n="solution_freelancers">
+            UNE SOLUTION POUR LES INDÉPENDANTS
+        </p>
+
+        <h2 data-i18n="about_title">
+            Gérez votre activité avec plus de simplicité.
+        </h2>
+
+        <p data-i18n="about_description">
+            InvoiceMe est conçu pour aider les travailleurs
+            indépendants à mieux organiser leur facturation
+            et leur suivi des paiements.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <div class="logo">
+        Invoice<span>Me</span>
+    </div>
+
+    <p data-i18n="footer">
+        © 2026 InvoiceMe — Gestion de factures simplifiée.
+    </p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

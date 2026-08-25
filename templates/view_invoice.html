@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ invoice.invoice_number }} - InvoiceMe
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Invoice<span>Me</span>
+    </div>
+
+    <div class="nav-buttons">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn-login"
+           data-i18n="nav.dashboard">
+            ← Tableau de bord
+        </a>
+
+        <a href="{{ url_for('logout') }}"
+           class="btn-register"
+           data-i18n="nav.logout">
+            Déconnexion
+        </a>
+
+        <div class="language-selector">
+
+            <button
+                type="button"
+                id="languageButton"
+                class="language-button">
+                🌐 English ▾
+            </button>
+
+            <div id="languageMenu" class="language-menu">
+
+                <button type="button"
+                        onclick="setLanguage('fr')">
+                    🇫🇷 Français
+                </button>
+
+                <button type="button"
+                        onclick="setLanguage('en')">
+                    🇬🇧 English
+                </button>
+
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            id="themeButton"
+            class="theme-button"
+            onclick="toggleTheme()">
+            🌙
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="invoice-view">
+
+    <!-- ==============================
+         VUE NORMALE
+    =============================== -->
+
+    <div class="invoice-view-header">
+
+        <div>
+
+            <p class="about-label"
+               data-i18n="view.invoice">
+                FACTURE
+            </p>
+
+            <h1>
+                {{ invoice.invoice_number }}
+            </h1>
+
+        </div>
+
+
+        {% if invoice.status == "Payée" %}
+
+            <span class="status paid"
+                  data-status-key="status.paid">
+                Payée
+            </span>
+
+        {% elif invoice.status == "Partiellement payée" %}
+
+            <span class="status partial"
+                  data-status-key="status.partial">
+                Partiellement payée
+            </span>
+
+        {% else %}
+
+            <span class="status unpaid"
+                  data-status-key="status.unpaid">
+                Impayée
+            </span>
+
+        {% endif %}
+
+    </div>
+
+
+    <section class="invoice-display-card">
+
+        <div class="invoice-info-grid">
+
+            <div>
+                <span data-i18n="view.client">
+                    Client
+                </span>
+
+                <strong>
+                    {{ invoice.client_name }}
+                </strong>
+            </div>
+
+
+            <div>
+                <span data-i18n="view.phone">
+                    Téléphone
+                </span>
+
+                <strong>
+                    {{ invoice.client_phone or "-" }}
+                </strong>
+            </div>
+
+
+            <div>
+                <span data-i18n="view.email">
+                    Email
+                </span>
+
+                <strong>
+                    {{ invoice.client_email or "-" }}
+                </strong>
+            </div>
+
+
+            <div>
+                <span data-i18n="view.address">
+                    Adresse
+                </span>
+
+                <strong>
+                    {{ invoice.client_address or "-" }}
+                </strong>
+            </div>
+
+
+            <div>
+                <span data-i18n="view.invoiceDate">
+                    Date de facturation
+                </span>
+
+                <strong>
+                    {{ invoice.invoice_date or "-" }}
+                </strong>
+            </div>
+
+
+            <div>
+                <span data-i18n="view.dueDate">
+                    Date d'échéance
+                </span>
+
+                <strong>
+                    {{ invoice.due_date or "-" }}
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="invoice-display-card">
+
+        <h2 data-i18n="view.subject">
+            Objet de la facture
+        </h2>
+
+        <p>
+
+            {% if invoice.subject %}
+
+                {{ invoice.subject }}
+
+            {% else %}
+
+                <span data-i18n="view.noSubject">
+                    Aucun objet renseigné.
+                </span>
+
+            {% endif %}
+
+        </p>
+
+    </section>
+
+
+    <section class="invoice-display-card">
+
+        <h2 data-i18n="view.products">
+            Produits ou services
+        </h2>
+
+
+        {% if items %}
+
+        <div class="invoice-table-wrapper">
+
+            <table class="invoice-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th data-i18n="view.designation">
+                            Désignation
+                        </th>
+
+                        <th data-i18n="view.quantity">
+                            Quantité
+                        </th>
+
+                        <th data-i18n="view.unitPrice">
+                            Prix unitaire
+                        </th>
+
+                        <th data-i18n="view.amount">
+                            Montant
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for item in items %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.description }}
+                        </td>
+
+                        <td>
+                            {{ item.quantity }}
+                        </td>
+
+                        <td>
+                            {{ item.unit_price }} FCFA
+                        </td>
+
+                        <td>
+                            {{ item.amount }} FCFA
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p data-i18n="view.noService">
+            Aucun service enregistré pour cette facture.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <section class="invoice-display-card">
+
+        <div class="invoice-total-box">
+
+            <div>
+
+                <span data-i18n="view.subtotal">
+                    Sous-total
+                </span>
+
+                <strong>
+                    {{ invoice.subtotal }} FCFA
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span data-i18n="view.discount">
+                    Remise
+                </span>
+
+                <strong>
+                    {{ invoice.discount }} FCFA
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span data-i18n="view.tax">
+                    TVA
+                </span>
+
+                <strong>
+                    {{ invoice.tax }} FCFA
+                </strong>
+
+            </div>
+
+
+            <div class="grand-total">
+
+                <span data-i18n="view.total">
+                    Total à payer
+                </span>
+
+                <strong>
+                    {{ invoice.total }} FCFA
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         PAIEMENTS
+    =============================== -->
+
+    <section class="invoice-display-card">
+
+        <h2 data-i18n="view.payment">
+            💰 Situation du paiement
+        </h2>
+
+
+        <div class="payment-summary">
+
+            <div class="payment-summary-item">
+
+                <span data-i18n="view.totalInvoice">
+                    Total de la facture
+                </span>
+
+                <strong>
+                    {{ invoice.total }} FCFA
+                </strong>
+
+            </div>
+
+
+            <div class="payment-summary-item">
+
+                <span data-i18n="view.totalPaid">
+                    Total encaissé
+                </span>
+
+                <strong>
+                    {{ total_paid }} FCFA
+                </strong>
+
+            </div>
+
+
+            <div class="payment-summary-item remaining">
+
+                <span data-i18n="view.remaining">
+                    Reste à payer
+                </span>
+
+                <strong>
+                    {{ remaining }} FCFA
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        {% if payments %}
+
+            <h3 class="payment-history-title"
+                data-i18n="view.history">
+                Historique des paiements
+            </h3>
+
+
+            <div class="invoice-table-wrapper">
+
+                <table class="invoice-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th data-i18n="view.paymentDate">
+                                Date
+                            </th>
+
+                            <th data-i18n="view.paymentAmount">
+                                Montant
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for payment in payments %}
+
+                        <tr>
+
+                            <td>
+                                {{ payment.created_at }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ payment.amount }} FCFA
+                                </strong>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p class="no-payment"
+               data-i18n="view.noPayment">
+                Aucun paiement enregistré pour cette facture.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    {% if remaining > 0 %}
+
+    <section class="invoice-display-card">
+
+        <h2 data-i18n="view.addPayment">
+            💳 Enregistrer un paiement
+        </h2>
+
+        <p data-i18n="view.paymentHelp">
+            Indiquez le montant payé par le client.
+        </p>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('add_payment', invoice_id=invoice.id) }}"
+            class="payment-form">
+
+            <div class="form-group">
+
+                <label
+                    for="amount"
+                    data-i18n="view.paidAmount">
+                    Montant payé
+                </label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    min="1"
+                    max="{{ remaining }}"
+                    step="1"
+                    placeholder="100000"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn-primary"
+                data-i18n="view.savePayment">
+                Enregistrer le paiement
+            </button>
+
+        </form>
+
+    </section>
+
+    {% else %}
+
+    <section class="invoice-display-card payment-complete">
+
+        <h2 data-i18n="view.fullyPaid">
+            ✅ Facture entièrement payée
+        </h2>
+
+        <p data-i18n="view.fullyPaidText">
+            Le montant total de cette facture a été encaissé.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+
+    <div class="invoice-actions">
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="cancel-button"
+            data-i18n="nav.back">
+            ← Retour
+        </a>
+
+
+        <button
+            type="button"
+            class="btn-primary"
+            onclick="window.print()"
+            data-i18n="view.print">
+            🖨 Imprimer
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     FACTURE DESTINÉE À L'IMPRESSION
+====================================================== -->
+
+<div class="print-invoice">
+
+
+    <!-- EN-TÊTE -->
+
+    <div class="print-header">
+
+        <div class="print-company">
+
+            <div class="print-logo">
+                IM
+            </div>
+
+
+            <div class="print-company-name">
+
+                <h1>
+                    InvoiceMe
+                </h1>
+
+                <p data-i18n="print.generator">
+                    GÉNÉRATEUR DE FACTURES
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="print-invoice-heading">
+
+            <div class="print-invoice-word"
+                 data-i18n="print.invoice">
+                FACTURE
+            </div>
+
+            <div class="print-number">
+
+                <span data-i18n="print.number">
+                    N° Facture
+                </span>
+
+                <strong>
+                    {{ invoice.invoice_number }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="print-separator"></div>
+
+
+    <!-- INFORMATIONS CLIENT + FACTURE -->
+
+    <div class="print-info">
+
+        <div class="print-client">
+
+            <h3 data-i18n="print.billedTo">
+                FACTURÉ À
+            </h3>
+
+
+            <strong class="print-client-name">
+                {{ invoice.client_name }}
+            </strong>
+
+
+            {% if invoice.client_address %}
+
+            <p>
+                {{ invoice.client_address }}
+            </p>
+
+            {% endif %}
+
+
+            {% if invoice.client_phone %}
+
+            <p>
+
+                <strong data-i18n="view.phone">
+                    Téléphone
+                </strong>
+
+                :
+                {{ invoice.client_phone }}
+
+            </p>
+
+            {% endif %}
+
+
+            {% if invoice.client_email %}
+
+            <p>
+
+                <strong data-i18n="view.email">
+                    Email
+                </strong>
+
+                :
+                {{ invoice.client_email }}
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="print-details">
+
+            <div>
+
+                <strong data-i18n="print.number">
+                    N° Facture
+                </strong>
+
+                <span>
+                    {{ invoice.invoice_number }}
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong data-i18n="print.date">
+                    Date
+                </strong>
+
+                <span>
+                    {{ invoice.invoice_date or "-" }}
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong data-i18n="print.due">
+                    Échéance
+                </strong>
+
+                <span>
+                    {{ invoice.due_date or "-" }}
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong data-i18n="print.status">
+                    Statut
+                </strong>
+
+                <span class="print-status"
+                      data-status-key="{% if invoice.status == 'Payée' %}status.paid{% elif invoice.status == 'Partiellement payée' %}status.partial{% else %}status.unpaid{% endif %}">
+                    {{ invoice.status }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OBJET -->
+
+    {% if invoice.subject %}
+
+    <div class="print-subject">
+
+        <strong data-i18n="print.object">
+            Objet
+        </strong>
+
+        :
+
+        {{ invoice.subject }}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- TABLEAU DES SERVICES -->
+
+    <table class="print-items-table">
+
+        <thead>
+
+            <tr>
+
+                <th class="col-number">
+                    N°
+                </th>
+
+                <th data-i18n="print.designation">
+                    DÉSIGNATION
+                </th>
+
+                <th data-i18n="print.unitPrice">
+                    PRIX UNITAIRE
+                </th>
+
+                <th data-i18n="print.qty">
+                    QTÉ
+                </th>
+
+                <th data-i18n="print.amount">
+                    MONTANT
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        {% if items %}
+
+            {% for item in items %}
+
+            <tr>
+
+                <td class="center">
+                    {{ loop.index }}
+                </td>
+
+                <td>
+                    {{ item.description }}
+                </td>
+
+                <td class="right">
+                    {{ item.unit_price }} FCFA
+                </td>
+
+                <td class="center">
+                    {{ item.quantity }}
+                </td>
+
+                <td class="right">
+                    {{ item.amount }} FCFA
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="5"
+                    class="empty-row"
+                    data-i18n="print.empty">
+                    Aucun produit ou service enregistré.
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+
+    <div class="print-bottom">
+
+    <!-- PARTIE GAUCHE -->
+    <div class="print-left-bottom">
+
+        <h3 data-i18n="thank_you">
+            Merci pour votre confiance
+        </h3>
+
+        <h4 data-i18n="conditions">
+            Conditions
+        </h4>
+
+        <p data-i18n="invoice_condition">
+            Cette facture est établie selon les informations
+            communiquées par le client.
+        </p>
+
+
+        <div class="print-bank">
+
+    <h4 data-i18n="bank_information">
+        INFORMATIONS BANCAIRES
+    </h4>
+
+    <p>
+        <strong data-i18n="bank_name">
+            Banque
+        </strong>
+        :
+        {{ invoice.bank_name or "-" }}
+    </p>
+
+    <p>
+        <strong data-i18n="account_holder">
+            Titulaire du compte
+        </strong>
+        :
+        {{ invoice.account_holder or "-" }}
+    </p>
+
+    <p>
+        <strong data-i18n="account_number">
+            Numéro de compte
+        </strong>
+        :
+        {{ invoice.account_number or "-" }}
+    </p>
+
+    <p>
+        <strong>
+            IBAN
+        </strong>
+        :
+        {{ invoice.iban or "-" }}
+    </p>
+
+    <p>
+        <strong data-i18n="swift">
+            SWIFT / BIC
+        </strong>
+        :
+        {{ invoice.swift or "-" }}
+    </p>
+
+</div>
+
+
+    <!-- PARTIE DROITE : TOTAUX -->
+    <div class="print-totals">
+
+        <div class="print-total-line">
+
+            <span data-i18n="subtotal">
+                Sous-total
+            </span>
+
+            <strong>
+                {{ invoice.subtotal }} FCFA
+            </strong>
+
+        </div>
+
+
+        <div class="print-total-line">
+
+            <span data-i18n="discount">
+                Remise
+            </span>
+
+            <strong>
+                {{ invoice.discount }} FCFA
+            </strong>
+
+        </div>
+
+
+        <div class="print-total-line">
+
+            <span data-i18n="tax">
+                TVA
+            </span>
+
+            <strong>
+                {{ invoice.tax }} FCFA
+            </strong>
+
+        </div>
+
+
+        <!-- TOTAL -->
+        <div class="print-grand-total">
+
+            <span data-i18n="total">
+                TOTAL
+            </span>
+
+            <strong>
+                {{ invoice.total }} FCFA
+            </strong>
+
+        </div>
+
+
+        <div class="print-total-line">
+
+            <span data-i18n="total_paid">
+                Déjà encaissé
+            </span>
+
+            <strong>
+                {{ total_paid }} FCFA
+            </strong>
+
+        </div>
+
+
+        <div class="print-total-line">
+
+            <span data-i18n="remaining">
+                Reste à payer
+            </span>
+
+            <strong>
+                {{ remaining }} FCFA
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LIGNE JAUNE -->
+<div class="print-yellow-line"></div>
+
+
+<!-- PIED DE FACTURE -->
+<div class="print-footer">
+
+    <div class="print-footer-left">
+
+        <strong>
+            InvoiceMe
+        </strong>
+
+        <span data-i18n="invoice_generator">
+            Générateur de factures
+        </span>
+
+    </div>
+
+
+    <div class="print-signature">
+
+        <strong>
+            Signature autorisée
+        </strong>
+
+        <div class="signature-line"></div>
+
+    </div>
+
+</div>
+</div>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+
+</html>

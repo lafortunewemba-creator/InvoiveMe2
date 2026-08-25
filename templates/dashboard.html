@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="{{ 'en' if session.get('language', 'fr') == 'en' else 'fr' }}">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if session.get('language', 'fr') == 'en' %}
+            Dashboard - InvoiceMe
+        {% else %}
+            Tableau de bord - InvoiceMe
+        {% endif %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <!-- LOGO -->
+    <div class="logo">
+        Invoice<span>Me</span>
+    </div>
+
+    <!-- PARTIE DROITE -->
+    <div class="nav-buttons">
+
+        <!-- SALUTATION -->
+        <span class="user-greeting">
+            {% if session.get('language', 'fr') == 'en' %}
+                Hello, {{ user_name }}
+            {% else %}
+                Bonjour, {{ user_name }}
+            {% endif %}
+        </span>
+
+
+
+
+        <!-- DÉCONNEXION -->
+        <a href="{{ url_for('logout') }}" class="logout-link">
+
+            {% if session.get('language', 'fr') == 'en' %}
+                Logout
+            {% else %}
+                Déconnexion
+            {% endif %}
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="dashboard">
+
+
+    <!-- =========================
+         EN-TÊTE
+    ========================== -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <p class="about-label">
+
+                {% if session.get('language', 'fr') == 'en' %}
+                    DASHBOARD
+                {% else %}
+                    TABLEAU DE BORD
+                {% endif %}
+
+            </p>
+
+
+            <h1>
+
+                {% if session.get('language', 'fr') == 'en' %}
+                    Welcome, {{ user_name }} 👋
+                {% else %}
+                    Bienvenue, {{ user_name }} 👋
+                {% endif %}
+
+            </h1>
+
+
+            <p>
+
+                {% if session.get('language', 'fr') == 'en' %}
+
+                    Manage your invoices and payments
+                    from your InvoiceMe account.
+
+                {% else %}
+
+                    Gérez vos factures et vos paiements
+                    depuis votre espace InvoiceMe.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('new_invoice') }}"
+            class="btn-primary">
+
+            {% if session.get('language', 'fr') == 'en' %}
+                + New invoice
+            {% else %}
+                + Nouvelle facture
+            {% endif %}
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         STATISTIQUES
+    ========================== -->
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <span>
+
+                {% if session.get('language', 'fr') == 'en' %}
+                    Invoices
+                {% else %}
+                    Factures
+                {% endif %}
+
+            </span>
+
+            <strong>
+                {{ facture }}
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+
+                {% if session.get('language', 'fr') == 'en' %}
+                    Total invoiced
+                {% else %}
+                    Total facturé
+                {% endif %}
+
+            </span>
+
+            <strong>
+                {{ total_facture }} FCFA
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+
+                {% if session.get('language', 'fr') == 'en' %}
+                    Total collected
+                {% else %}
+                    Total encaissé
+                {% endif %}
+
+            </span>
+
+            <strong>
+                {{ total_encaisse }} FCFA
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>
+
+                {% if session.get('language', 'fr') == 'en' %}
+                    Unpaid
+                {% else %}
+                    Impayés
+                {% endif %}
+
+            </span>
+
+            <strong>
+                {{ total_impaye }} FCFA
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         LISTE DES FACTURES
+    ========================== -->
+
+    <section class="invoice-list-section">
+
+
+        <div class="invoice-list-header">
+
+            <div>
+
+                <p class="about-label">
+
+                    {% if session.get('language', 'fr') == 'en' %}
+                        MY INVOICES
+                    {% else %}
+                        MES FACTURES
+                    {% endif %}
+
+                </p>
+
+
+                <h2>
+
+                    {% if session.get('language', 'fr') == 'en' %}
+                        Recent invoices
+                    {% else %}
+                        Factures récentes
+                    {% endif %}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        {% if invoices %}
+
+
+        <div class="invoice-table-wrapper">
+
+            <table class="invoice-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+
+                            {% if session.get('language', 'fr') == 'en' %}
+                                Number
+                            {% else %}
+                                Numéro
+                            {% endif %}
+
+                        </th>
+
+
+                        <th>
+
+                            {% if session.get('language', 'fr') == 'en' %}
+                                Client
+                            {% else %}
+                                Client
+                            {% endif %}
+
+                        </th>
+
+
+                        <th>
+
+                            {% if session.get('language', 'fr') == 'en' %}
+                                Date
+                            {% else %}
+                                Date
+                            {% endif %}
+
+                        </th>
+
+
+                        <th>
+
+                            {% if session.get('language', 'fr') == 'en' %}
+                                Due date
+                            {% else %}
+                                Échéance
+                            {% endif %}
+
+                        </th>
+
+
+                        <th>
+
+                            {% if session.get('language', 'fr') == 'en' %}
+                                Total
+                            {% else %}
+                                Total
+                            {% endif %}
+
+                        </th>
+
+
+                        <th>
+
+                            {% if session.get('language', 'fr') == 'en' %}
+                                Status
+                            {% else %}
+                                Statut
+                            {% endif %}
+
+                        </th>
+
+
+                        <th>
+
+                            {% if session.get('language', 'fr') == 'en' %}
+                                Action
+                            {% else %}
+                                Action
+                            {% endif %}
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for invoice in invoices %}
+
+                    <tr>
+
+
+                        <td>
+
+                            <strong>
+                                {{ invoice.invoice_number }}
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+                            {{ invoice.client_name }}
+                        </td>
+
+
+                        <td>
+                            {{ invoice.invoice_date or "-" }}
+                        </td>
+
+
+                        <td>
+                            {{ invoice.due_date or "-" }}
+                        </td>
+
+
+                        <td>
+                            {{ invoice.total }} FCFA
+                        </td>
+
+
+                        <td>
+
+                            {% if invoice.status == "Impayée" %}
+
+                                <span class="status unpaid">
+
+                                    {% if session.get('language', 'fr') == 'en' %}
+                                        Unpaid
+                                    {% else %}
+                                        Impayée
+                                    {% endif %}
+
+                                </span>
+
+                            {% elif invoice.status == "Partiellement payée" %}
+
+                                <span class="status partial">
+
+                                    {% if session.get('language', 'fr') == 'en' %}
+                                        Partially paid
+                                    {% else %}
+                                        Partiellement payée
+                                    {% endif %}
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="status paid">
+
+                                    {% if session.get('language', 'fr') == 'en' %}
+                                        Paid
+                                    {% else %}
+                                        Payée
+                                    {% endif %}
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="invoice-actions-cell">
+
+    <a
+        href="{{ url_for('view_invoice', invoice_id=invoice.id) }}"
+        class="invoice-action view-action">
+
+         {% if session.get('language', 'fr') == 'en' %}
+        View
+    {% else %}
+        Voir
+    {% endif %}
+
+
+    </a>
+
+    <form
+        method="POST"
+        action="{{ url_for('delete_invoice', invoice_id=invoice.id) }}"
+        class="delete-form"
+        onsubmit="return confirm('Voulez-vous vraiment supprimer cette facture ?');">
+
+        <button
+            type="submit"
+            class="invoice-action delete-action">
+
+            {% if session.get('language', 'fr') == 'en' %}
+    Delete
+{% else %}
+    Supprimer
+{% endif %}
+
+        </button>
+
+    </form>
+
+</td>
+
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty-invoices">
+
+            <h3>
+
+                {% if session.get('language', 'fr') == 'en' %}
+                    No invoices yet
+                {% else %}
+                    Aucune facture pour le moment
+                {% endif %}
+
+            </h3>
+
+
+            <p>
+
+                {% if session.get('language', 'fr') == 'en' %}
+
+                    Create your first invoice
+                    to find it here.
+
+                {% else %}
+
+                    Créez votre première facture
+                    pour la retrouver ici.
+
+                {% endif %}
+
+            </p>
+
+
+            <a
+                href="{{ url_for('new_invoice') }}"
+                class="btn-primary">
+
+                {% if session.get('language', 'fr') == 'en' %}
+                    Create my first invoice
+                {% else %}
+                    Créer ma première facture
+                {% endif %}
+
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+
+</html>

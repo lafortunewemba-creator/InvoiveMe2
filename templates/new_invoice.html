@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nouvelle facture - InvoiceMe</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Invoice<span>Me</span>
+    </div>
+
+    <div class="nav-buttons">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn-login">
+            ← Tableau de bord
+        </a>
+
+        <a href="{{ url_for('logout') }}"
+           class="btn-register">
+            Déconnexion
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="invoice-page">
+
+    <div class="invoice-page-header">
+
+        <div>
+
+            <p class="about-label">
+                FACTURATION
+            </p>
+
+            <h1>
+    {% if session.get('language', 'fr') == 'en' %}
+        Create a new invoice
+    {% else %}
+        Créer une nouvelle facture
+    {% endif %}
+</h1>
+
+            <p>
+                Remplissez les informations ci-dessous
+                pour créer une facture professionnelle.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- FORMULAIRE -->
+    <!-- ========================= -->
+
+    <form method="POST"
+          action="{{ url_for('save_invoice') }}"
+          id="invoice-form">
+
+
+        <!-- ========================= -->
+        <!-- CLIENT -->
+        <!-- ========================= -->
+
+        <section class="invoice-form-card">
+
+            <div class="form-section-title">
+
+                <span class="section-number">
+                    1
+                </span>
+
+                <div>
+
+                    <h2>
+                        Informations du client
+                    </h2>
+
+                    <p>
+                        Indiquez les informations de votre client.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="client_name">
+
+    {% if session.get('language', 'fr') == 'en' %}
+        Client name
+    {% else %}
+        Nom du client
+    {% endif %}
+
+</label>
+
+                    <input
+                        type="text"
+                        id="client_name"
+                        name="client_name"
+                        placeholder="Ex : Entreprise ABC"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="client_phone">
+
+    {% if session.get('language', 'fr') == 'en' %}
+        Phone
+    {% else %}
+        Téléphone
+    {% endif %}
+
+</label>
+
+                    <input
+                        type="tel"
+                        id="client_phone"
+                        name="client_phone"
+                        placeholder="Ex : 6XX XXX XXX"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="client_address">
+
+    {% if session.get('language', 'fr') == 'en' %}
+        Email
+    {% else %}
+        Email
+    {% endif %}
+
+</label>
+
+                    <input
+                        type="email"
+                        id="client_email"
+                        name="client_email"
+                        placeholder="client@email.com"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="client_address">
+
+    {% if session.get('language', 'fr') == 'en' %}
+        Address
+    {% else %}
+        Adresse
+    {% endif %}
+
+</label>
+                    <input
+                        type="text"
+                        id="client_address"
+                        name="client_address"
+                        placeholder="Ville / quartier"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- INFORMATIONS FACTURE -->
+        <!-- ========================= -->
+
+        <section class="invoice-form-card">
+
+            <div class="form-section-title">
+
+                <span class="section-number">
+                    2
+                </span>
+
+                <div>
+
+                    <h2>
+    {% if session.get('language', 'fr') == 'en' %}
+        Invoice information
+    {% else %}
+        Informations de la facture
+    {% endif %}
+</h2>
+                    <p>
+    {% if session.get('language', 'fr') == 'en' %}
+        General invoice infomation
+    {% else %}
+        Les informations generales de la facture
+    {% endif %}
+</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Numéro de facture
+                    </label>
+
+                    <input
+                        type="text"
+                        value="Généré automatiquement"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="invoice_date">
+
+
+    {% if session.get('language', 'fr') == 'en' %}
+        Invoice date
+    {% else %}
+        Date de facturation
+    {% endif %}
+
+</label>
+
+                    <input
+                        type="date"
+                        id="invoice_date"
+                        name="invoice_date"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="due_date">
+
+
+    {% if session.get('language', 'fr') == 'en' %}
+        Due date
+    {% else %}
+        Date d'echeance
+    {% endif %}
+
+</label>
+
+                    <input
+                        type="date"
+                        id="due_date"
+                        name="due_date"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="subject">
+
+
+    {% if session.get('language', 'fr') == 'en' %}
+        Subject invoice
+    {% else %}
+        Objet de la facture
+    {% endif %}
+
+</label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="Ex : Développement d'un site web"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+<!-- SERVICES -->
+<!-- ========================= -->
+
+<section class="invoice-form-card">
+
+    <div class="form-section-title">
+
+        <span class="section-number">
+            3
+        </span>
+
+        <div>
+
+            <h2>
+    {% if session.get('language', 'fr') == 'en' %}
+        Products or service
+    {% else %}
+        produits ou services
+    {% endif %}
+</h2>
+
+            <p>
+    {% if session.get('language', 'fr') == 'en' %}
+        Add billable items
+    {% else %}
+        Ajouter les éléments à facturer
+    {% endif %}
+</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- EN-TÊTE DU TABLEAU -->
+
+    <div class="invoice-item-header">
+
+        <span>
+            Désignation
+        </span>
+
+        <span>
+            Quantité
+        </span>
+
+        <span>
+            Prix unitaire
+        </span>
+
+        <span>
+            Montant
+        </span>
+
+        <span>
+            Action
+        </span>
+
+    </div>
+
+
+    <!-- CONTENEUR DES SERVICES -->
+
+    <div id="services-container">
+
+        <!-- PREMIER SERVICE -->
+
+        <div class="invoice-item-row">
+
+            <input
+                type="text"
+                placeholder="Ex : Création d'un site web"
+                name="description[]"
+                class="description"
+            >
+
+            <input
+                type="number"
+                value="1"
+                min="1"
+                name="quantity[]"
+                class="quantity"
+            >
+
+            <input
+                type="number"
+                value="0"
+                min="0"
+                name="price[]"
+                class="price"
+            >
+
+            <div class="item-total">
+                0 FCFA
+            </div>
+
+            <button
+                type="button"
+                class="remove-item"
+                onclick="supprimerService(this)">
+                ×
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- AJOUTER UN SERVICE -->
+
+    <button
+        type="button"
+        class="add-item-button"
+        onclick="ajouterService()">
+
+        + Ajouter un service
+
+    </button>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- INFORMATIONS BANCAIRES -->
+<!-- ========================= -->
+
+<section class="invoice-form-card">
+
+    <div class="form-section-title">
+
+        <span class="section-number">
+            4
+        </span>
+
+        <div>
+
+            <h2>
+                Informations bancaires
+            </h2>
+
+            <p>
+                Renseignez les informations bancaires
+                à afficher sur la facture.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="form-grid">
+
+        <!-- BANQUE -->
+
+        <div class="form-group">
+
+            <label for="banque">
+                 {% if session.get('language', 'fr') == 'en' %}
+        Bank name
+    {% else %}
+        Nom de la banque
+    {% endif %}
+            </label>
+
+            <input
+                type="text"
+                id="banque"
+                name="banque"
+                placeholder="Ex : Afriland First Bank"
+            >
+
+        </div>
+
+
+        <!-- TITULAIRE -->
+
+        <div class="form-group">
+
+            <label for="titulaire_compte">
+                 {% if session.get('language', 'fr') == 'en' %}
+        Account holder
+    {% else %}
+        Titulaire du compte
+    {% endif %}
+            </label>
+
+            <input
+                type="text"
+                id="titulaire_compte"
+                name="titulaire_compte"
+                placeholder="Ex : InvoiceMe"
+            >
+
+        </div>
+
+
+        <!-- NUMÉRO DE COMPTE -->
+
+        <div class="form-group">
+
+            <label for="numero_compte">
+                 {% if session.get('language', 'fr') == 'en' %}
+        Account number
+    {% else %}
+        numéro de compte
+    {% endif %}
+            </label>
+
+            <input
+                type="text"
+                id="numero_compte"
+                name="numero_compte"
+                placeholder="Ex : 000123456789"
+            >
+
+        </div>
+
+
+        <!-- IBAN -->
+
+        <div class="form-group">
+
+            <label for="iban">
+                IBAN
+            </label>
+
+            <input
+                type="text"
+                id="iban"
+                name="iban"
+                placeholder="Ex : CM21 XXXX XXXX XXXX"
+            >
+
+        </div>
+
+
+        <!-- SWIFT / BIC -->
+
+        <div class="form-group">
+
+            <label for="swift_bic">
+                Code SWIFT / BIC
+            </label>
+
+            <input
+                type="text"
+                id="swift_bic"
+                name="swift_bic"
+                placeholder="Ex : ABCDCMXX"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+        <!-- ========================= -->
+        <!-- TOTALS -->
+        <!-- ========================= -->
+
+        <section class="invoice-form-card totals-card">
+
+            <div class="totals">
+
+
+                <!-- SOUS-TOTAL -->
+
+                <div>
+
+                    <span>
+                        Sous-total
+                    </span>
+
+                    <strong id="subtotal-display">
+                        0 FCFA
+                    </strong>
+
+                </div>
+
+
+                <!-- REMISE -->
+
+                <div>
+
+                    <span>
+                        Remise
+                    </span>
+
+                    <div>
+
+                        <input
+                            type="number"
+                            id="discount"
+                            name="discount"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                            style="width:120px;"
+                        >
+
+                        <span>FCFA</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TVA -->
+
+                <div>
+
+                    <span>
+                        TVA
+                    </span>
+
+                    <div>
+
+                        <input
+                            type="number"
+                            id="tax"
+                            name="tax"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                            style="width:120px;"
+                        >
+
+                        <span>FCFA</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL FINAL -->
+
+                <div class="grand-total">
+
+                    <span>
+                        Total à payer
+                    </span>
+
+                    <strong id="total-display">
+                        0 FCFA
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMPORTANT :
+                 Le vrai total sera envoyé à Flask ici -->
+
+            <input
+                type="hidden"
+                name="total"
+                id="invoice-total"
+                value="0"
+            >
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- BOUTONS -->
+        <!-- ========================= -->
+
+        <div class="invoice-actions">
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="cancel-button">
+
+                Annuler
+
+            </a>
+
+
+            </label>
+
+<button type="submit" class="btn-primary">
+
+    {% if session.get('language', 'fr') == 'en' %}
+        Save invoice
+    {% else %}
+        Enregistrer la facture
+    {% endif %}
+
+</button>
+
+        </div>
+
+
+    </form>
+
+</main>
+
+
+<!-- ================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================================= -->
+
+<script>
+
+
+// ============================================
+// CALCULER LE TOTAL D'UNE LIGNE
+// ============================================
+
+function calculerLigne(ligne) {
+
+    const quantity =
+        parseFloat(
+            ligne.querySelector(".quantity").value
+        ) || 0;
+
+    const price =
+        parseFloat(
+            ligne.querySelector(".price").value
+        ) || 0;
+
+    const montant = quantity * price;
+
+    ligne.querySelector(".item-total").textContent =
+        montant.toLocaleString("fr-FR") + " FCFA";
+
+    return montant;
+}
+
+
+// ============================================
+// CALCULER TOUS LES TOTAUX
+// ============================================
+
+function calculerTotal() {
+
+    const lignes =
+        document.querySelectorAll(
+            "#services-container .invoice-item-row"
+        );
+
+    let subtotal = 0;
+
+
+    lignes.forEach(function(ligne) {
+
+        subtotal += calculerLigne(ligne);
+
+    });
+
+
+    const discount =
+        parseFloat(
+            document.getElementById("discount").value
+        ) || 0;
+
+
+    const tax =
+        parseFloat(
+            document.getElementById("tax").value
+        ) || 0;
+
+
+    let total = subtotal - discount + tax;
+
+
+    if (total < 0) {
+        total = 0;
+    }
+
+
+    // Affichage sous-total
+
+    document.getElementById(
+        "subtotal-display"
+    ).textContent =
+        subtotal.toLocaleString("fr-FR")
+        + " FCFA";
+
+
+    // Affichage total
+
+    document.getElementById(
+        "total-display"
+    ).textContent =
+        total.toLocaleString("fr-FR")
+        + " FCFA";
+
+
+    // IMPORTANT :
+    // envoyer le vrai total à Flask
+
+    document.getElementById(
+        "invoice-total"
+    ).value = total.toFixed(2);
+
+}
+
+
+// ============================================
+// AJOUTER UN SERVICE
+// ============================================
+
+function ajouterService() {
+
+    const container =
+        document.getElementById(
+            "services-container"
+        );
+
+
+    const ligne =
+        document.createElement("div");
+
+
+    ligne.className =
+        "invoice-item-row";
+
+
+    ligne.innerHTML = `
+
+        <input
+            type="text"
+            placeholder="Ex : Maintenance du site"
+            name="description[]"
+            class="description"
+        >
+
+
+        <input
+            type="number"
+            value="1"
+            min="1"
+            name="quantity[]"
+            class="quantity"
+        >
+
+
+        <input
+            type="number"
+            value="0"
+            min="0"
+            name="price[]"
+            class="price"
+        >
+
+
+        <div class="item-total">
+            0 FCFA
+        </div>
+
+
+        <button
+            type="button"
+            class="remove-item"
+            onclick="supprimerService(this)">
+            ×
+        </button>
+
+    `;
+
+
+    container.appendChild(ligne);
+
+
+    calculerTotal();
+
+}
+
+
+// ============================================
+// SUPPRIMER UN SERVICE
+// ============================================
+
+function supprimerService(bouton) {
+
+    const lignes =
+        document.querySelectorAll(
+            "#services-container .invoice-item-row"
+        );
+
+
+    // On garde toujours au moins
+    // une ligne de service
+
+    if (lignes.length <= 1) {
+
+        alert(
+            "Vous devez conserver au moins un service."
+        );
+
+        return;
+    }
+
+
+    bouton.parentElement.remove();
+
+
+    calculerTotal();
+
+}
+
+
+// ============================================
+// SURVEILLER LES MODIFICATIONS
+// ============================================
+
+document.addEventListener(
+    "input",
+    function(event) {
+
+        if (
+            event.target.classList.contains("quantity") ||
+            event.target.classList.contains("price") ||
+            event.target.id === "discount" ||
+            event.target.id === "tax"
+        ) {
+
+            calculerTotal();
+
+        }
+
+    }
+);
+
+
+// ============================================
+// INITIALISATION
+// ============================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        calculerTotal();
+
+    }
+);
+
+</script>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+</body>
+
+</html>

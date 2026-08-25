@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Créer un compte - InvoiceMe</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="logo">
+                Invoice<span>Me</span>
+            </div>
+
+            <h1>Créer un compte</h1>
+
+            <p class="auth-description">
+                Commencez à gérer vos factures simplement.
+            </p>
+
+            <form method="POST">
+
+                <label for="name">Nom complet</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Votre nom"
+                    required
+                >
+
+                <label for="email">Adresse email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="exemple@email.com"
+                    required
+                >
+
+                <label for="password">Mot de passe</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Votre mot de passe"
+                    required
+                >
+
+                <button type="submit" class="btn-primary auth-button">
+                    Créer mon compte
+                </button>
+
+            </form>
+
+            <p class="auth-link">
+                Vous avez déjà un compte ?
+                <a href="{{ url_for('login') }}">
+                    Se connecter
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+</body>
+
+</html>
